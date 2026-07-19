@@ -97,7 +97,11 @@
   /* Game */
   .game-top{
     display:flex;justify-content:space-between;gap:16px;align-items:center;
-    margin-bottom:15px
+    margin-bottom:15px;flex-wrap:wrap
+  }
+  .game-layout{
+    display:grid;grid-template-columns:minmax(430px,1.18fr) minmax(350px,.82fr);
+    gap:18px;align-items:stretch
   }
   .turn-card{
     display:flex;align-items:center;gap:10px;background:white;border-radius:16px;
@@ -105,7 +109,7 @@
   }
   .turn-dot{width:16px;height:16px;border-radius:50%;background:var(--turn-color)}
   .game-actions{display:flex;gap:8px;flex-wrap:wrap}
-  .race-panel{padding:17px;margin-bottom:16px}
+  .race-panel{padding:17px;height:100%}
   .race-title{
     display:flex;justify-content:space-between;align-items:center;gap:12px;
     margin:0 0 12px
@@ -226,57 +230,57 @@
   .lane-score{text-align:right;font-weight:800}
   .lane-score small{display:block;color:var(--muted);font-weight:600;font-size:.72rem}
   .question-panel{
-    padding:clamp(18px,3vw,26px);
-    display:grid;grid-template-columns:minmax(250px,.85fr) minmax(330px,1.15fr);
-    gap:24px;align-items:stretch
+    padding:16px;
+    display:flex;flex-direction:column;gap:10px;min-height:100%;
+    overflow:visible;position:relative;top:auto
   }
   .question-side{
-    min-height:305px;display:flex;flex-direction:column;justify-content:center;align-items:center;
-    background:linear-gradient(145deg,#f2f7ec,#fff7df);border-radius:20px;padding:18px;
+    min-height:172px;display:flex;flex-direction:column;justify-content:center;align-items:center;
+    background:linear-gradient(145deg,#f2f7ec,#fff7df);border-radius:18px;padding:12px;
     border:1px solid #dce8d8;text-align:center
   }
   .question-label{
-    padding:6px 10px;border-radius:999px;background:var(--green);color:white;
-    font-size:.74rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase
+    padding:5px 9px;border-radius:999px;background:var(--green);color:white;
+    font-size:.69rem;font-weight:850;letter-spacing:.04em;text-transform:uppercase
   }
   .question-icon{
-    width:min(390px,95%);height:120px;object-fit:contain;background:white;
-    border-radius:16px;border:1px solid #d9dfd8;margin:18px 0;padding:12px
+    width:min(350px,94%);height:72px;object-fit:contain;background:white;
+    border-radius:14px;border:1px solid #d9dfd8;margin:9px 0;padding:8px
   }
   .question-name{
-    margin:20px 0 16px;padding:18px;border-radius:16px;background:white;
-    border:1px solid #d9dfd8;font-size:clamp(1.2rem,3vw,1.75rem);font-weight:900
+    margin:10px 0 9px;padding:12px 16px;border-radius:14px;background:white;
+    border:1px solid #d9dfd8;font-size:clamp(1.08rem,2.1vw,1.45rem);font-weight:900
   }
-  .question-prompt{font-weight:800;margin:0}
-  .answer-side{display:flex;flex-direction:column}
-  .timer-row{display:flex;align-items:center;gap:12px;margin-bottom:13px}
+  .question-prompt{font-weight:800;margin:0;font-size:.92rem}
+  .answer-side{display:flex;flex-direction:column;gap:8px}
+  .timer-row{display:flex;align-items:center;gap:10px;margin:0}
   .timer-number{
-    width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
-    flex:none;background:var(--green);color:white;font-weight:900;font-size:1.04rem
+    width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    flex:none;background:var(--green);color:white;font-weight:900;font-size:.98rem
   }
   .timer-number.danger{background:var(--red);animation:pulse .75s infinite alternate}
   @keyframes pulse{to{transform:scale(1.08)}}
   .timer-track{height:12px;flex:1;background:#e4e9e2;border-radius:99px;overflow:hidden}
   .timer-fill{height:100%;width:100%;background:var(--green-2);transition:width .1s linear}
-  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .option{
-    min-height:78px;border:2px solid #dbe2da;background:white;border-radius:15px;
-    padding:12px;text-align:left;font-weight:800;color:var(--ink);
-    display:flex;align-items:center;gap:10px;transition:.16s transform,.16s border-color,.16s background
+    min-height:56px;border:2px solid #dbe2da;background:white;border-radius:13px;
+    padding:8px 9px;text-align:left;font-weight:800;color:var(--ink);font-size:.88rem;line-height:1.18;
+    display:flex;align-items:center;gap:8px;transition:.16s transform,.16s border-color,.16s background
   }
   .option:hover:not(:disabled){transform:translateY(-2px);border-color:#7ea189;background:#f7fbf6}
   .option .num{
-    width:29px;height:29px;border-radius:9px;display:grid;place-items:center;flex:none;
-    background:#edf2eb;color:var(--green);font-size:.82rem
+    width:25px;height:25px;border-radius:8px;display:grid;place-items:center;flex:none;
+    background:#edf2eb;color:var(--green);font-size:.76rem
   }
-  .option img{width:100%;height:58px;object-fit:contain;background:white}
+  .option img{width:100%;height:42px;object-fit:contain;background:white}
   .option.image-option{display:block;text-align:center}
   .option.image-option .num{position:absolute;margin:2px}
   .option.correct{border-color:#27915a;background:#e7f8ed}
   .option.wrong{border-color:#cc3e3e;background:#fde9e9}
   .feedback{
-    min-height:44px;margin-top:12px;padding:10px 12px;border-radius:12px;
-    font-weight:800;display:flex;align-items:center
+    min-height:34px;margin-top:0;padding:7px 10px;border-radius:11px;
+    font-weight:800;font-size:.86rem;display:flex;align-items:center
   }
   .feedback:empty{padding:0}
   .feedback.ok{background:#e6f7ec;color:#17643b}
@@ -327,6 +331,29 @@
   .winner-title{text-align:center;font-size:clamp(1.7rem,5vw,2.6rem);margin:4px 0}
   .winner-sub{text-align:center;color:var(--muted)}
   .winner-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+  .sound-on{background:#e8f5ec;color:#1e673e}
+  .sound-off{background:#f0f1ef;color:#5d695f}
+  .panel-label{
+    display:inline-flex;align-items:center;gap:8px;padding:6px 10px;border-radius:999px;
+    background:#eef4ec;color:var(--green);font-size:.72rem;font-weight:850;letter-spacing:.03em;text-transform:uppercase
+  }
+  .question-tip{margin:4px 0 0;color:var(--muted);font-size:.78rem;line-height:1.3}
+  .podium{
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:12px;
+    margin:18px 0 14px
+  }
+  .podium-slot{text-align:center}
+  .podium-place{font-size:.76rem;font-weight:900;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+  .podium-avatar{height:90px;display:grid;place-items:end center;margin-bottom:4px}
+  .podium-avatar .sack-racer{transform:scale(1.08)}
+  .podium-bar{
+    border-radius:16px 16px 10px 10px;padding:10px 8px;color:#253228;box-shadow:inset 0 2px rgba(255,255,255,.28)
+  }
+  .podium-slot.first .podium-bar{min-height:138px;background:linear-gradient(180deg,#fff2b8,#f5c84b)}
+  .podium-slot.second .podium-bar{min-height:112px;background:linear-gradient(180deg,#f2f4f8,#cfd7e3)}
+  .podium-slot.third .podium-bar{min-height:94px;background:linear-gradient(180deg,#f2d5b3,#c88750)}
+  .podium-bar strong{display:block;font-size:.98rem;line-height:1.15}
+  .podium-bar small{display:block;margin-top:4px;color:#425044;font-weight:700}
   .toast{
     position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);
     opacity:0;pointer-events:none;background:#203d2b;color:white;padding:10px 16px;
@@ -342,8 +369,9 @@
   @media(max-width:850px){
     .settings-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
     .player-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .question-panel{grid-template-columns:1fr}
-    .question-side{min-height:230px}
+    .game-layout{grid-template-columns:1fr}
+    .question-panel{position:relative;top:auto;min-height:auto}
+    .question-side{min-height:185px}
   }
   @media(max-width:610px){
     .app{width:min(96vw,1180px);padding-top:14px}
@@ -356,6 +384,8 @@
     .game-top{align-items:flex-start;flex-direction:column}
     .question-panel{padding:14px;gap:14px}
     .study-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .podium{grid-template-columns:1fr;align-items:stretch}
+    .podium-slot.first,.podium-slot.second,.podium-slot.third{order:initial}
   }
 </style>
 </head>
@@ -461,33 +491,43 @@
       </div>
       <div class="game-actions">
         <button id="studyBtnGame" class="btn btn-secondary" type="button">Daftar Simbol</button>
+        <button id="soundBtn" class="btn sound-on" type="button">🔊 Suara Aktif</button>
         <button id="restartBtn" class="btn btn-warn" type="button">Ulangi Permainan</button>
         <button id="setupBtn" class="btn btn-secondary" type="button">Pengaturan</button>
       </div>
     </div>
 
-    <div class="panel race-panel">
-      <div class="race-title">
-        <h2>Lintasan Balap Karung</h2>
-        <span id="finishInfo" class="finish-info"></span>
-      </div>
-      <div id="lanes" class="lanes"></div>
-    </div>
-
-    <div class="panel question-panel">
-      <div class="question-side">
-        <span id="questionLabel" class="question-label">Tebak nama simbol</span>
-        <img id="questionIcon" class="question-icon" alt="Simbol peta pita">
-        <div id="questionName" class="question-name hidden"></div>
-        <p id="questionPrompt" class="question-prompt">Simbol apakah ini?</p>
-      </div>
-      <div class="answer-side">
-        <div class="timer-row">
-          <div id="timerNumber" class="timer-number">15</div>
-          <div class="timer-track"><div id="timerFill" class="timer-fill"></div></div>
+    <div class="game-layout">
+      <div class="panel race-panel">
+        <div class="race-title">
+          <div>
+            <span class="panel-label">Animasi Balap</span>
+            <h2 style="margin-top:10px">Lintasan Balap Karung</h2>
+          </div>
+          <span id="finishInfo" class="finish-info"></span>
         </div>
-        <div id="options" class="options"></div>
-        <div id="feedback" class="feedback"></div>
+        <div id="lanes" class="lanes"></div>
+      </div>
+
+      <div class="panel question-panel">
+        <div>
+          <span class="panel-label">Area Pertanyaan</span>
+          <p class="question-tip">Soal selalu muncul di sisi kanan agar pemain bisa tetap melihat lintasan balap di kiri.</p>
+        </div>
+        <div class="question-side">
+          <span id="questionLabel" class="question-label">Tebak nama simbol</span>
+          <img id="questionIcon" class="question-icon" alt="Simbol peta pita">
+          <div id="questionName" class="question-name hidden"></div>
+          <p id="questionPrompt" class="question-prompt">Simbol apakah ini?</p>
+        </div>
+        <div class="answer-side">
+          <div class="timer-row">
+            <div id="timerNumber" class="timer-number">15</div>
+            <div class="timer-track"><div id="timerFill" class="timer-fill"></div></div>
+          </div>
+          <div id="options" class="options"></div>
+          <div id="feedback" class="feedback"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -524,6 +564,7 @@
     <div id="winnerRacer" class="winner-racer"></div>
     <div class="winner-title">🏆 <span id="winnerName"></span> Menang!</div>
     <p id="winnerSub" class="winner-sub"></p>
+    <div id="podium" class="podium"></div>
     <div id="ranking" class="ranking"></div>
     <div class="winner-actions">
       <button id="playAgainBtn" class="btn btn-primary" type="button">Balapan Lagi</button>
@@ -562,7 +603,9 @@ const state = {
   timerId:null,
   deadline:0,
   locked:true,
-  gameActive:false
+  gameActive:false,
+  soundEnabled:true,
+  audioUnlocked:false
 };
 
 function shuffle(array){
@@ -587,6 +630,70 @@ function characterMarkup(index){
     <div class="racer-sack"><span>P${index+1}</span></div>
   </div>`;
 }
+
+function updateSoundButton(){
+  const btn=$("soundBtn");
+  if(!btn) return;
+  btn.textContent=state.soundEnabled?"🔊 Suara Aktif":"🔇 Suara Mati";
+  btn.classList.toggle("sound-on",state.soundEnabled);
+  btn.classList.toggle("sound-off",!state.soundEnabled);
+}
+
+function audioCtx(){
+  if(!state.soundEnabled) return null;
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx) return null;
+  if(!audioCtx.ctx) audioCtx.ctx=new AudioCtx();
+  if(audioCtx.ctx.state==="suspended") audioCtx.ctx.resume();
+  return audioCtx.ctx;
+}
+
+function beep(freq,duration=.12,type="sine",volume=.035,delay=0){
+  const ctx=audioCtx();
+  if(!ctx) return;
+  const osc=ctx.createOscillator();
+  const gain=ctx.createGain();
+  osc.type=type;
+  osc.frequency.value=freq;
+  gain.gain.value=0.0001;
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  const start=ctx.currentTime+delay;
+  gain.gain.exponentialRampToValueAtTime(volume,start+.01);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+  osc.start(start);
+  osc.stop(start+duration+.03);
+}
+
+function playCorrectSound(steps=2){
+  beep(520,.09,"triangle",.04,0);
+  beep(650,.1,"triangle",.045,.09);
+  if(steps>=3) beep(820,.14,"triangle",.05,.18);
+}
+
+function playWrongSound(){
+  beep(320,.12,"sawtooth",.04,0);
+  beep(250,.16,"sawtooth",.04,.11);
+}
+
+function playReadySound(){
+  beep(440,.07,"sine",.025,0);
+  beep(550,.07,"sine",.025,.08);
+}
+
+function playWinSound(){
+  [523,659,784,1047].forEach((f,i)=>beep(f,.17,"triangle",.045,i*.11));
+}
+
+function toggleSound(){
+  state.soundEnabled=!state.soundEnabled;
+  if(state.soundEnabled){
+    state.audioUnlocked=true;
+    audioCtx();
+  }
+  updateSoundButton();
+}
+
 
 function setMode(mode){
   state.mode=mode;
@@ -636,6 +743,7 @@ function startGame(){
   $("setupScreen").classList.add("hidden");
   $("gameScreen").classList.remove("hidden");
   $("winnerModal").classList.add("hidden");
+  updateSoundButton();
   $("finishInfo").textContent=`Finis: ${state.finish} langkah`;
   $("lanes").innerHTML="";
   renderRace();
@@ -706,6 +814,7 @@ function showReadyModal(){
   $("timerNumber").textContent=state.timeLimit;
   $("timerFill").style.width="100%";
   $("timerNumber").classList.remove("danger");
+  if(state.audioUnlocked) playReadySound();
 }
 
 function drawSymbolIndex(){
@@ -719,6 +828,8 @@ function startQuestion(){
   $("readyModal").classList.add("hidden");
   $("studyBtnGame").disabled=true;
   state.locked=false;
+  const questionPanel=document.querySelector(".question-panel");
+  if(questionPanel) questionPanel.scrollTop=0;
 
   const correctIndex=drawSymbolIndex();
   let type=state.questionMode;
@@ -791,10 +902,7 @@ function submitAnswer(selectedIndex,clickedButton,isTimeout){
   const player=state.players[state.currentPlayer];
   const correct=selectedIndex===q.correctIndex;
   const buttons=[...document.querySelectorAll(".option")];
-  buttons.forEach(btn=>{
-    btn.disabled=true;
-    if(Number(btn.dataset.symbolIndex)===q.correctIndex) btn.classList.add("correct");
-  });
+  buttons.forEach(btn=>{ btn.disabled=true; });
 
   if(correct){
     const remaining=Math.max(0,(state.deadline-Date.now())/1000);
@@ -808,6 +916,7 @@ function submitAnswer(selectedIndex,clickedButton,isTimeout){
     $("feedback").textContent=quick
       ? `Benar! Jawaban cepat, maju ${advance} langkah.`
       : `Benar! Maju ${advance} langkah.`;
+    if(state.audioUnlocked) playCorrectSound(advance);
   }else{
     player.pos=Math.max(0,player.pos-state.penalty);
     player.motion={type:"backward",steps:state.penalty};
@@ -815,8 +924,9 @@ function submitAnswer(selectedIndex,clickedButton,isTimeout){
     if(clickedButton) clickedButton.classList.add("wrong");
     $("feedback").className="feedback bad";
     $("feedback").textContent=isTimeout
-      ? `Waktu habis! Jawaban: ${SYMBOLS[q.correctIndex].name}. Mundur ${state.penalty} langkah.`
-      : `Belum tepat. Jawaban: ${SYMBOLS[q.correctIndex].name}. Mundur ${state.penalty} langkah.`;
+      ? `Waktu habis! Mundur ${state.penalty} langkah.`
+      : `Belum tepat. Mundur ${state.penalty} langkah.`;
+    if(state.audioUnlocked) playWrongSound();
   }
 
   renderRace();
@@ -834,6 +944,25 @@ function nextTurn(){
   showReadyModal();
 }
 
+function renderPodium(ranking){
+  const podium=$("podium");
+  const winners=[ranking[1],ranking[0],ranking[2]].filter(Boolean);
+  const classMap=["second","first","third"];
+  const labelMap=["Juara 2","Juara 1","Juara 3"];
+  podium.innerHTML=winners.map((p,idx)=>{
+    const originalIndex=state.players.indexOf(p);
+    return `
+      <div class="podium-slot ${classMap[idx]}">
+        <div class="podium-place">${labelMap[idx]}</div>
+        <div class="podium-avatar">${characterMarkup(originalIndex)}</div>
+        <div class="podium-bar">
+          <strong>${escapeHtml(p.name)}</strong>
+          <small>${p.pos} langkah · ✓ ${p.correct}</small>
+        </div>
+      </div>`;
+  }).join("");
+}
+
 function showWinner(winner){
   state.gameActive=false;
   $("studyBtnGame").disabled=false;
@@ -844,6 +973,8 @@ function showWinner(winner){
   $("winnerRacer").innerHTML=characterMarkup(winnerIndex);
   $("winnerName").textContent=winner.name;
   $("winnerSub").textContent=`Mencapai garis finis dengan ${winner.correct} jawaban benar.`;
+  renderPodium(ranking);
+  if(state.audioUnlocked) playWinSound();
   $("ranking").innerHTML=ranking.map((p,i)=>`
     <div class="rank-row">
       <div class="rank-no">${i===0?"🥇":i===1?"🥈":i===2?"🥉":i+1}</div>
@@ -919,9 +1050,10 @@ $("playerCount").addEventListener("change",()=>{
   state.count=Number($("playerCount").value);
   buildPlayerInputs();
 });
-$("startBtn").addEventListener("click",startGame);
-$("readyBtn").addEventListener("click",startQuestion);
+$("startBtn").addEventListener("click",()=>{state.audioUnlocked=true; audioCtx(); startGame();});
+$("readyBtn").addEventListener("click",()=>{state.audioUnlocked=true; audioCtx(); startQuestion();});
 $("studyBtnSetup").addEventListener("click",openStudy);
+$("soundBtn").addEventListener("click",toggleSound);
 $("studyBtnGame").addEventListener("click",openStudy);
 $("closeStudyBtn").addEventListener("click",closeStudy);
 $("studyModal").addEventListener("click",(e)=>{if(e.target===$("studyModal"))closeStudy()});
@@ -949,6 +1081,7 @@ document.addEventListener("keydown",(e)=>{
 });
 
 renderStudyGrid();
+updateSoundButton();
 setMode("versus");
 </script>
 </body>
